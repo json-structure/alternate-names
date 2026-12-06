@@ -6,7 +6,7 @@ category: std
 docname: draft-vasters-json-structure-alternate-names-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-06-09
+date: 2026-12-06
 consensus: true
 v: 3
 area: Web and Internet Transport
@@ -236,7 +236,7 @@ Example:
 # Enabling the Annotations {#enabling-the-annotations}
 
 Alternate names and symbols annotations can be enabled in a schema or
-meta-schema by adding the `JSONSchemaAlternateNames` key to the `$uses` clause
+meta-schema by adding the `JSONStructureAlternateNames` key to the `$uses` clause
 when referencing the extended meta-schema:
 
 ~~~ json
