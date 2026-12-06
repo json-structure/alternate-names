@@ -4,8 +4,8 @@
 
 Building Blocks for HTTP APIs                                 C. Vasters
 Internet-Draft                                     Microsoft Corporation
-Intended status: Standards Track                             9 June 2026
-Expires: 11 December 2026
+Intended status: Standards Track                         6 December 2026
+Expires: 9 June 2027
 
 
             JSON Structure: Alternate Names and Descriptions
@@ -48,7 +48,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 11 December 2026.
+   This Internet-Draft will expire on 9 June 2027.
 
 Copyright Notice
 
@@ -279,8 +279,8 @@ Table of Contents
 4.  Enabling the Annotations
 
    Alternate names and symbols annotations can be enabled in a schema or
-   meta-schema by adding the JSONSchemaAlternateNames key to the $uses
-   clause when referencing the extended meta-schema:
+   meta-schema by adding the JSONStructureAlternateNames key to the
+   $uses clause when referencing the extended meta-schema:
 
    {
      "$schema": "https://json-structure.org/meta/extended/v0/#",
