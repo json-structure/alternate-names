@@ -195,6 +195,27 @@ processors MUST reject colliding alternate symbols.
 }
 ~~~
 
+## Names for Documented Options {#option-names}
+
+An entry in the Core `options` annotation MAY have `altnames`. Its `key`
+remains the typed value identified by Core; `altnames` uses the purpose map
+defined in {{the-altnames-keyword}}. Display names and localized descriptions
+do not restrict the open value domain or replace `enum` or `const`.
+
+A `json` option name is a wire alias, not a display hint. It MAY be used only
+when it can be distinguished from every other alias and every ordinary encoding
+in the type's domain. If an alias also ordinarily encodes another value, the
+mapping is invalid; a processor MUST NOT guess which value was intended.
+
+~~~json
+{
+  "type": "int32",
+  "options": [
+    { "key": 0, "description": "Automatic", "altnames": { "lang:en": "Auto" } }
+  ]
+}
+~~~
+
 ## The `descriptions` Keyword {#the-descriptions-keyword}
 
 The `descriptions` keyword provides multi-variant descriptions as an alternative
