@@ -191,6 +191,20 @@ Table of Contents
    for each enumeration value that schema processors MAY use for
    encoding or display purposes.
 
+   Mapping keys identify values under the declared primitive type.
+   String values use their unquoted text; string-encoded numeric values
+   use that type's lexical form.  Boolean and null values use true,
+   false, and null.  For JSON-number types, a key is JSON numeric text
+   interpreted under that type, without lossy conversion through a host
+   floating-point type.
+
+   Each key MUST identify exactly one value in enum.  Two keys MUST NOT
+   identify the same typed value, even when their spellings differ.  A
+   mapping MAY be partial; an unmapped value retains its normal encoding
+   or display.  A json mapping MUST be unambiguously decodable,
+   including unmapped values, and processors MUST reject colliding
+   alternate symbols.
+
    {
      "Color": {
        "type": "string",
