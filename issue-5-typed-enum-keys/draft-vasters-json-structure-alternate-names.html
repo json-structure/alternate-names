@@ -1316,21 +1316,28 @@ for providing localized alternate symbols.<a href="#section-3.2-3.2.1" class="pi
 reserved keys or prefixes.<a href="#section-3.2-3.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-3.2-4">The <code>altenums</code> keyword MUST be used only with schemas that include an <code>enum</code>
+<p id="section-3.2-4">The purpose <code>description</code> is RESERVED for default per-value descriptions.
+The prefix <code>description:lang:</code> is RESERVED for localized descriptions; its
+suffix MUST be a language tag conforming to <span>[<a href="#RFC5646" class="cite xref">RFC5646</a>]</span>. These mappings use the
+same typed keys and partial-coverage rules as alternate symbols, but their
+values are descriptive text and MUST NOT be used for encoding or decoding.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
+<p id="section-3.2-5">For example, <code>"description": { "RED": "The red component is selected." }</code>
+describes one value without changing its symbol or constraining instances.<a href="#section-3.2-5" class="pilcrow">¶</a></p>
+<p id="section-3.2-6">The <code>altenums</code> keyword MUST be used only with schemas that include an <code>enum</code>
 keyword. When present, it provides alternative representations for each
 enumeration value that schema processors MAY use for encoding or display
-purposes.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
-<p id="section-3.2-5">Mapping keys identify values under the declared primitive type. String values
+purposes.<a href="#section-3.2-6" class="pilcrow">¶</a></p>
+<p id="section-3.2-7">Mapping keys identify values under the declared primitive type. String values
 use their unquoted text; string-encoded numeric values use that type's lexical
 form. Boolean and null values use <code>true</code>, <code>false</code>, and <code>null</code>. For JSON-number
 types, a key is JSON numeric text interpreted under that type, without
-lossy conversion through a host floating-point type.<a href="#section-3.2-5" class="pilcrow">¶</a></p>
-<p id="section-3.2-6">Each key MUST identify exactly one value in <code>enum</code>. Two keys MUST NOT identify
+lossy conversion through a host floating-point type.<a href="#section-3.2-7" class="pilcrow">¶</a></p>
+<p id="section-3.2-8">Each key MUST identify exactly one value in <code>enum</code>. Two keys MUST NOT identify
 the same typed value, even when their spellings differ. A mapping MAY be
 partial; an unmapped value retains its normal encoding or display. A <code>json</code>
 mapping MUST be unambiguously decodable, including unmapped values, and
-processors MUST reject colliding alternate symbols.<a href="#section-3.2-6" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-3.2-7">
+processors MUST reject colliding alternate symbols.<a href="#section-3.2-8" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.2-9">
 <pre>
 {
   "Color": {
@@ -1355,7 +1362,7 @@ processors MUST reject colliding alternate symbols.<a href="#section-3.2-6" clas
     }
   }
 }
-</pre><a href="#section-3.2-7" class="pilcrow">¶</a>
+</pre><a href="#section-3.2-9" class="pilcrow">¶</a>
 </div>
 </section>
 </div>

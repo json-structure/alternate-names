@@ -186,6 +186,17 @@ Table of Contents
    *  Additional keys are permitted for custom usage, subject to no
       conflicts with reserved keys or prefixes.
 
+   The purpose description is RESERVED for default per-value
+   descriptions.  The prefix description:lang: is RESERVED for localized
+   descriptions; its suffix MUST be a language tag conforming to
+   [RFC5646].  These mappings use the same typed keys and partial-
+   coverage rules as alternate symbols, but their values are descriptive
+   text and MUST NOT be used for encoding or decoding.
+
+   For example, "description": { "RED": "The red component is selected."
+   } describes one value without changing its symbol or constraining
+   instances.
+
    The altenums keyword MUST be used only with schemas that include an
    enum keyword.  When present, it provides alternative representations
    for each enumeration value that schema processors MAY use for
