@@ -13,10 +13,6 @@ area: Web and Internet Transport
 workgroup: Building Blocks for HTTP APIs
 keyword: Internet-Draft
 venue:
-  group: TBD
-  type: Working Group
-  mail: TBD
-  arch: TBD
   github: "json-structure/alternate-names"
   latest: "https://json-structure.github.io/alternate-names/draft-vasters-json-structure-alternate-names.html"
 
@@ -203,8 +199,8 @@ Example:
       "lang:en": "A person object with first and last name",
       "lang:de": "Ein Person-Objekt mit Vor- und Nachnamen",
       "lang:fr": "Un objet personne avec prénom et nom de famille",
-      "lang:cn": "一个带有名字和姓氏的人对象",
-      "lang:jp": "名前と姓を持つ人物オブジェクト"
+      "lang:zh": "一个带有名字和姓氏的人对象",
+      "lang:ja": "名前と姓を持つ人物オブジェクト"
     },
     "properties": {
       "firstName": {
@@ -213,8 +209,8 @@ Example:
           "lang:en": "The first name of the person",
           "lang:de": "Der Vorname der Person",
           "lang:fr": "Le prénom de la personne",
-          "lang:cn": "人的名字",
-          "lang:jp": "人の名前"
+          "lang:zh": "人的名字",
+          "lang:ja": "人の名前"
         }
       },
       "lastName": {
@@ -223,8 +219,8 @@ Example:
           "lang:en": "The last name of the person",
           "lang:de": "Der Nachname der Person",
           "lang:fr": "Le nom de famille de la personne",
-          "lang:cn": "人的姓氏",
-          "lang:jp": "人の姓"
+          "lang:zh": "人的姓氏",
+          "lang:ja": "人の姓"
         }
       }
     },
@@ -242,7 +238,8 @@ when referencing the extended meta-schema:
 ~~~ json
 {
   "$schema": "https://json-structure.org/meta/extended/v0/#",
-  "$id": "myschema",
+  "$id": "https://example.com/localized-object",
+  "name": "LocalizedObject",
   "$uses": [
     "JSONStructureAlternateNames"
   ],
@@ -258,12 +255,13 @@ when referencing the extended meta-schema:
 }
 ~~~
 
-The annotation are enabled by default in the validation meta-schema:
+The annotations are enabled by default in the validation meta-schema:
 
 ~~~ json
 {
   "$schema": "https://json-structure.org/meta/validation/v0/#",
-  "$id": "myschema",
+  "$id": "https://example.com/localized-object",
+  "name": "LocalizedObject",
   "type": "object",
   "properties": {
     "name": {
@@ -295,6 +293,8 @@ This document has no IANA actions.
 {:numbered="false"}
 
 - Corrected the `$uses` feature name to `JSONStructureAlternateNames`.
+- Corrected the Chinese and Japanese language tags and completed the
+  activation example headers.
 
 # Changes from draft-vasters-json-structure-alternate-names-01
 {:numbered="false"}
@@ -306,8 +306,3 @@ This document has no IANA actions.
 {:numbered="false"}
 
 - Fixed section heading levels throughout the document.
-
-# Acknowledgments
-{:numbered="false"}
-
-TODO acknowledge.
