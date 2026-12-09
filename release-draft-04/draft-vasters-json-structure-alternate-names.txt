@@ -29,7 +29,6 @@ About This Document
    found at https://datatracker.ietf.org/doc/draft-vasters-json-
    structure-alternate-names/.
 
-
    Source for this draft and an issue tracker can be found at
    https://github.com/json-structure/alternate-names.
 
@@ -79,7 +78,6 @@ Table of Contents
    Changes from draft-vasters-json-structure-alternate-names-03
    Changes from draft-vasters-json-structure-alternate-names-01
    Changes from draft-vasters-json-structure-alternate-names-00
-   Acknowledgments
    Author's Address
 
 1.  Introduction
@@ -248,8 +246,8 @@ Table of Contents
          "lang:en": "A person object with first and last name",
          "lang:de": "Ein Person-Objekt mit Vor- und Nachnamen",
          "lang:fr": "Un objet personne avec prénom et nom de famille",
-         "lang:cn": "一个带有名字和姓氏的人对象",
-         "lang:jp": "名前と姓を持つ人物オブジェクト"
+         "lang:zh": "一个带有名字和姓氏的人对象",
+         "lang:ja": "名前と姓を持つ人物オブジェクト"
        },
        "properties": {
          "firstName": {
@@ -258,8 +256,8 @@ Table of Contents
              "lang:en": "The first name of the person",
              "lang:de": "Der Vorname der Person",
              "lang:fr": "Le prénom de la personne",
-             "lang:cn": "人的名字",
-             "lang:jp": "人の名前"
+             "lang:zh": "人的名字",
+             "lang:ja": "人の名前"
            }
          },
          "lastName": {
@@ -268,8 +266,8 @@ Table of Contents
              "lang:en": "The last name of the person",
              "lang:de": "Der Nachname der Person",
              "lang:fr": "Le nom de famille de la personne",
-             "lang:cn": "人的姓氏",
-             "lang:jp": "人の姓"
+             "lang:zh": "人的姓氏",
+             "lang:ja": "人の姓"
            }
          }
        },
@@ -285,7 +283,8 @@ Table of Contents
 
    {
      "$schema": "https://json-structure.org/meta/extended/v0/#",
-     "$id": "myschema",
+     "$id": "https://example.com/localized-object",
+     "name": "LocalizedObject",
      "$uses": [
        "JSONStructureAlternateNames"
      ],
@@ -300,11 +299,12 @@ Table of Contents
      }
    }
 
-   The annotation are enabled by default in the validation meta-schema:
+   The annotations are enabled by default in the validation meta-schema:
 
    {
      "$schema": "https://json-structure.org/meta/validation/v0/#",
-     "$id": "myschema",
+     "$id": "https://example.com/localized-object",
+     "name": "LocalizedObject",
      "type": "object",
      "properties": {
        "name": {
@@ -353,6 +353,9 @@ Changes from draft-vasters-json-structure-alternate-names-03
 
    *  Corrected the $uses feature name to JSONStructureAlternateNames.
 
+   *  Corrected the Chinese and Japanese language tags and completed the
+      activation example headers.
+
 Changes from draft-vasters-json-structure-alternate-names-01
 
    *  Updated all RFC 4646 references to RFC 5646 (BCP 47) in the
@@ -361,10 +364,6 @@ Changes from draft-vasters-json-structure-alternate-names-01
 Changes from draft-vasters-json-structure-alternate-names-00
 
    *  Fixed section heading levels throughout the document.
-
-Acknowledgments
-
-   TODO acknowledge.
 
 Author's Address
 
