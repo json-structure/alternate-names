@@ -4,8 +4,8 @@
 
 Building Blocks for HTTP APIs                                 C. Vasters
 Internet-Draft                                     Microsoft Corporation
-Intended status: Standards Track                         6 December 2026
-Expires: 9 June 2027
+Intended status: Standards Track                         9 December 2026
+Expires: 12 June 2027
 
 
             JSON Structure: Alternate Names and Descriptions
@@ -29,7 +29,6 @@ About This Document
    found at https://datatracker.ietf.org/doc/draft-vasters-json-
    structure-alternate-names/.
 
-
    Source for this draft and an issue tracker can be found at
    https://github.com/json-structure/alternate-names.
 
@@ -48,7 +47,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 9 June 2027.
+   This Internet-Draft will expire on 12 June 2027.
 
 Copyright Notice
 
@@ -76,9 +75,9 @@ Table of Contents
    5.  Security and Interoperability Considerations
    6.  IANA Considerations
    7.  Normative References
+   Changes from draft-vasters-json-structure-alternate-names-03
    Changes from draft-vasters-json-structure-alternate-names-01
    Changes from draft-vasters-json-structure-alternate-names-00
-   Acknowledgments
    Author's Address
 
 1.  Introduction
@@ -247,8 +246,8 @@ Table of Contents
          "lang:en": "A person object with first and last name",
          "lang:de": "Ein Person-Objekt mit Vor- und Nachnamen",
          "lang:fr": "Un objet personne avec prénom et nom de famille",
-         "lang:cn": "一个带有名字和姓氏的人对象",
-         "lang:jp": "名前と姓を持つ人物オブジェクト"
+         "lang:zh": "一个带有名字和姓氏的人对象",
+         "lang:ja": "名前と姓を持つ人物オブジェクト"
        },
        "properties": {
          "firstName": {
@@ -257,8 +256,8 @@ Table of Contents
              "lang:en": "The first name of the person",
              "lang:de": "Der Vorname der Person",
              "lang:fr": "Le prénom de la personne",
-             "lang:cn": "人的名字",
-             "lang:jp": "人の名前"
+             "lang:zh": "人的名字",
+             "lang:ja": "人の名前"
            }
          },
          "lastName": {
@@ -267,8 +266,8 @@ Table of Contents
              "lang:en": "The last name of the person",
              "lang:de": "Der Nachname der Person",
              "lang:fr": "Le nom de famille de la personne",
-             "lang:cn": "人的姓氏",
-             "lang:jp": "人の姓"
+             "lang:zh": "人的姓氏",
+             "lang:ja": "人の姓"
            }
          }
        },
@@ -284,7 +283,8 @@ Table of Contents
 
    {
      "$schema": "https://json-structure.org/meta/extended/v0/#",
-     "$id": "myschema",
+     "$id": "https://example.com/localized-object",
+     "name": "LocalizedObject",
      "$uses": [
        "JSONStructureAlternateNames"
      ],
@@ -299,11 +299,12 @@ Table of Contents
      }
    }
 
-   The annotation are enabled by default in the validation meta-schema:
+   The annotations are enabled by default in the validation meta-schema:
 
    {
      "$schema": "https://json-structure.org/meta/validation/v0/#",
-     "$id": "myschema",
+     "$id": "https://example.com/localized-object",
+     "name": "LocalizedObject",
      "type": "object",
      "properties": {
        "name": {
@@ -348,6 +349,13 @@ Table of Contents
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
+Changes from draft-vasters-json-structure-alternate-names-03
+
+   *  Corrected the $uses feature name to JSONStructureAlternateNames.
+
+   *  Corrected the Chinese and Japanese language tags and completed the
+      activation example headers.
+
 Changes from draft-vasters-json-structure-alternate-names-01
 
    *  Updated all RFC 4646 references to RFC 5646 (BCP 47) in the
@@ -356,10 +364,6 @@ Changes from draft-vasters-json-structure-alternate-names-01
 Changes from draft-vasters-json-structure-alternate-names-00
 
    *  Fixed section heading levels throughout the document.
-
-Acknowledgments
-
-   TODO acknowledge.
 
 Author's Address
 
